@@ -136,8 +136,12 @@ tasks {
     }
 
     prepareSandbox {
-        from(layout.projectDirectory.dir("/src/main/languageServer")) {
+        from(layout.projectDirectory.dir("/src/main/resources/languageServer")) {
             into(intellijPlatform.projectName.map { "$it/languageServer" })
+        }
+
+        from(layout.projectDirectory.dir("/src/main/resources/textmate")) {
+            into(intellijPlatform.projectName.map { "$it/textmate" })
         }
     }
 }

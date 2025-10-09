@@ -10,6 +10,11 @@
              config-file="com.github.aleksandrsl.intellijluau-lsp.xml"
     >com.intellij.modules.ultimate
     </depends>
+    <depends>org.jetbrains.plugins.textmate</depends>
 
     <resource-bundle>messages.MyBundle</resource-bundle>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <textmate.bundleProvider implementation="LuauTextMateBundleProvider"/>
+    </extensions>
 </idea-plugin>
