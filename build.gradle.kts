@@ -134,6 +134,12 @@ tasks {
     publishPlugin {
         dependsOn(patchChangelog)
     }
+
+    prepareSandbox {
+        from(layout.projectDirectory.dir("/src/main/languageServer")) {
+            into(intellijPlatform.projectName.map { "$it/languageServer" })
+        }
+    }
 }
 
 intellijPlatformTesting {

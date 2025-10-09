@@ -6,10 +6,10 @@
 
     <depends>com.intellij.modules.platform</depends>
 
-    <resource-bundle>messages.MyBundle</resource-bundle>
+    <depends optional="true"
+             config-file="com.github.aleksandrsl.intellijluau-lsp.xml"
+    >com.intellij.modules.ultimate
+    </depends>
 
-    <extensions defaultExtensionNs="com.intellij">
-        <toolWindow factoryClass="com.github.aleksandrsl.lspplayground.toolWindow.MyToolWindowFactory" id="MyToolWindow"/>
-        <postStartupActivity implementation="com.github.aleksandrsl.lspplayground.startup.MyProjectActivity" />
-    </extensions>
+    <resource-bundle>messages.MyBundle</resource-bundle>
 </idea-plugin>
