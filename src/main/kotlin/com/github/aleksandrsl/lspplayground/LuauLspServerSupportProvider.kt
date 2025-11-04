@@ -29,11 +29,9 @@ private class LuauLspServerDescriptor(project: Project) : ProjectWideLspServerDe
         val lsp = PluginPathManager.getPluginResource(javaClass, "languageServer/luau-lsp.exe")
         if (lsp == null || !lsp.exists()) {
             // broken plugin installation?
-            throw ExecutionException("TODO")
+            throw ExecutionException("Missing language server executable")
         }
         return GeneralCommandLine().apply {
-            withParentEnvironmentType(GeneralCommandLine.ParentEnvironmentType.CONSOLE)
-            withCharset(Charsets.UTF_8)
             withExePath(lsp.path)
             addParameter("lsp")
         }
