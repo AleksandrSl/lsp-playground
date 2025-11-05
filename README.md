@@ -1,49 +1,53 @@
-# lsp-playground
+# LSP Playground - IntelliJ Platform Plugin Demo
 
-![Build](https://github.com/AleksandrSl/lsp-playground/workflows/Build/badge.svg)
-[![Version](https://img.shields.io/jetbrains/plugin/v/MARKETPLACE_ID.svg)](https://plugins.jetbrains.com/plugin/MARKETPLACE_ID)
-[![Downloads](https://img.shields.io/jetbrains/plugin/d/MARKETPLACE_ID.svg)](https://plugins.jetbrains.com/plugin/MARKETPLACE_ID)
+A demonstration plugin showcasing how to integrate a Language Server Protocol (LSP) server with IntelliJ IDEA, using Luau as an example language.
 
-## Template ToDo list
-- [x] Create a new [IntelliJ Platform Plugin Template][template] project.
-- [ ] Get familiar with the [template documentation][template].
-- [ ] Adjust the [pluginGroup](./gradle.properties) and [pluginName](./gradle.properties), as well as the [id](./src/main/resources/META-INF/plugin.xml) and [sources package](./src/main/kotlin).
-- [ ] Adjust the plugin description in `README` (see [Tips][docs:plugin-description])
-- [ ] Review the [Legal Agreements](https://plugins.jetbrains.com/docs/marketplace/legal-agreements.html?from=IJPluginTemplate).
-- [ ] [Publish a plugin manually](https://plugins.jetbrains.com/docs/intellij/publishing-plugin.html?from=IJPluginTemplate) for the first time.
-- [ ] Set the `MARKETPLACE_ID` in the above README badges. You can obtain it once the plugin is published to JetBrains Marketplace.
-- [ ] Set the [Plugin Signing](https://plugins.jetbrains.com/docs/intellij/plugin-signing.html?from=IJPluginTemplate) related [secrets](https://github.com/JetBrains/intellij-platform-plugin-template#environment-variables).
-- [ ] Set the [Deployment Token](https://plugins.jetbrains.com/docs/marketplace/plugin-upload.html?from=IJPluginTemplate).
-- [ ] Click the <kbd>Watch</kbd> button on the top of the [IntelliJ Platform Plugin Template][template] to be notified about releases containing new features and fixes.
-- [ ] Configure the [CODECOV_TOKEN](https://docs.codecov.com/docs/quick-start) secret for automated test coverage reports on PRs
+This plugin was created as a practical example for a talk about IntelliJ Platform plugin development and LSP integration.
 
-<!-- Plugin description -->
-This Fancy IntelliJ Platform Plugin is going to be your implementation of the brilliant ideas that you have.
+## Purpose
 
-This specific section is a source for the [plugin.xml](/src/main/resources/META-INF/plugin.xml) file which will be extracted by the [Gradle](/build.gradle.kts) during the build process.
+This is a **demo project** designed to illustrate:
+- How to integrate an LSP server into IntelliJ IDEA
+- Proper coroutine scope management in IntelliJ plugins
+- TextMate grammar highlighting
+- LSP server lifecycle management through project services
 
-To keep everything working, do not remove `<!-- ... -->` sections. 
-<!-- Plugin description end -->
+## Architecture Highlights
 
-## Installation
+### Key Components
 
-- Using the IDE built-in plugin system:
-  
-  <kbd>Settings/Preferences</kbd> > <kbd>Plugins</kbd> > <kbd>Marketplace</kbd> > <kbd>Search for "lsp-playground"</kbd> >
-  <kbd>Install</kbd>
-  
-- Using JetBrains Marketplace:
+- **`LuauLspServerSupportProvider`**: Registers and configures the Luau LSP server
+- **`LuauCoroutineScopeService`**: Project-level service managing coroutine scope for async LSP operations
+- **`LspRenameHandler`**: Custom rename handler that delegates to the LSP server
+- **`LuauTextMateBundleProvider`**: Bundled TextMate grammar for Luau highlighting
 
-  Go to [JetBrains Marketplace](https://plugins.jetbrains.com/plugin/MARKETPLACE_ID) and install it by clicking the <kbd>Install to ...</kbd> button in case your IDE is running.
+### Best Practices Demonstrated
 
-  You can also download the [latest release](https://plugins.jetbrains.com/plugin/MARKETPLACE_ID/versions) from JetBrains Marketplace and install it manually using
-  <kbd>Settings/Preferences</kbd> > <kbd>Plugins</kbd> > <kbd>⚙️</kbd> > <kbd>Install plugin from disk...</kbd>
+✅ **Project Service for Coroutine Scope**: Proper lifecycle management for async operations  
+✅ **LSP Protocol Integration**: Working with `textDocument/rename` requests  
+✅ **Document Manipulation**: Safely applying text edits within IntelliJ's write action context
 
-- Manually:
+## 🛠️ Requirements
 
-  Download the [latest release](https://github.com/AleksandrSl/lsp-playground/releases/latest) and install it manually using
-  <kbd>Settings/Preferences</kbd> > <kbd>Plugins</kbd> > <kbd>⚙️</kbd> > <kbd>Install plugin from disk...</kbd>
+- IntelliJ IDEA (or IntelliJ Platform-based IDE)
+- Java 21
+- Kotlin 2.1
 
+## 📦 Setup
+
+1. Clone this repository
+2. Open the project in IntelliJ IDEA
+3. Run the plugin using the Gradle `runIde` task
+
+## 🎤 Talk Reference
+
+This plugin was created as a companion to the presentation: [Developing a Language Plugin: LSP versus the Joy of Learning](https://docs.google.com/presentation/d/1SHpxRCBdYXzMFNrNwceOSuNceN4--wXOXguWZVxmA1Q/edit?usp=sharing)
+
+## ⚠️ Disclaimer
+
+This is a **demonstration project** for educational purposes. It is not intended for production use and may not include all error handling or edge cases required for a production-ready plugin.
+
+**Note**: For a complete guide on IntelliJ plugin development, refer to the [official IntelliJ Platform SDK documentation](https://plugins.jetbrains.com/docs/intellij/).
 
 ---
 Plugin based on the [IntelliJ Platform Plugin Template][template].
