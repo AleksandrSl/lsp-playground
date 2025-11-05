@@ -4,13 +4,15 @@ A demonstration plugin showcasing how to integrate a Language Server Protocol (L
 
 This plugin was created as a practical example for a talk about IntelliJ Platform plugin development and LSP integration.
 
-## Purpose
+<!-- Plugin description -->
 
-This is a **demo project** designed to illustrate:
+This is a **demo** plugin designed to illustrate:
 - How to integrate an LSP server into IntelliJ IDEA
 - Proper coroutine scope management in IntelliJ plugins
 - TextMate grammar highlighting
 - LSP server lifecycle management through project services
+
+<!-- Plugin description end -->
 
 ## Architecture Highlights
 
