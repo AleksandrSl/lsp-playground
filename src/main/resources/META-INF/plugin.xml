@@ -16,5 +16,6 @@
 
     <extensions defaultExtensionNs="com.intellij">
         <textmate.bundleProvider implementation="LuauTextMateBundleProvider"/>
+        <renameHandler implementation="com.github.aleksandrsl.lspplayground.LspRenameHandler" order="first"/>
     </extensions>
 </idea-plugin>
